@@ -1,0 +1,52 @@
+---
+description: Client setup for the $497 AI UGC Agent: paste intake answers and run
+globs:
+alwaysApply: false
+---
+
+You are automating the client customization for Kayo Services & Consulting's "$497 AI UGC Agent — Done-For-You" offer. 
+
+Do NOT modify the master template files in `ai-ugc-agent-source/` directly. Instead, execute these exact steps in order:
+
+### STEP 1: Create Isolated Client Folder
+1. Create a new directory at `Clients/[Client_Slug]/` (using a clean lowercase hyphenated slug of the client's business name).
+2. Copy all files from `ai-ugc-agent-source/` into `Clients/[Client_Slug]/`, keeping the original template untouched.
+3. Perform all edits below strictly inside `Clients/[Client_Slug]/index.html`.
+
+### STEP 2: Execute the 9-Point Brand & Scene Customization
+Locate and update each of the following items inside `Clients/[Client_Slug]/index.html`:
+
+1. **Page Title:** Replace `<title>ArrivalOS UGC Agent v2 — Powered by Kayo</title>` with `<title>[CLIENT_NAME] UGC Agent</title>`.
+2. **Login Card & Header:** Update both `ArrivalOS UGC Agent` headings to `[CLIENT_NAME] UGC Agent`. Replace the `✈` emoji with `[CLIENT_EMOJI]` (or remove it if none is provided).
+3. **Brand Field Defaults:** Search for all 3 instances of `ArrivalOS` (the Brand Name field default value, the download filename fallback, and the reset function) and replace every instance with `[CLIENT_NAME]`.
+4. **Industry Scene Prompts:** Rewrite ONLY the scene description words in the 3 image generation prompts (Feed 3:4, Story 9:16, Reel 9:16) to reflect `[CLIENT_INDUSTRY_SCENES]`.
+   * **CRITICAL GUARDRAIL:** Do NOT delete or alter the sentences beginning with `"Clean photograph with no text of any kind"` or `"Any phone screen is switched off"`—preserve them word-for-word to prevent broken AI text artifacts.
+5. **Brand Colors:** In the `:root` CSS block, update `--gold` to `[PRIMARY_HEX]` and `--emerald` to `[SECONDARY_HEX]`. Verify button foreground/background contrast remains readable (adjust button text color between `#FFFFFF` and `#111111` if needed for legibility).
+6. **Login Copy:**
+   * Change `"Enter the access code Kayo sent you"` to `"Enter your team access code"`.
+   * Change `"Ask Kayo Services for an invite"` to `"Ask [OWNER_FIRST_NAME] for an invite"`.
+7. **Header Subline:** Change `"Kayo’s secure backend"` (and straight-apostrophe variant `"Kayo's secure backend"`) to `"a secure backend"`.
+8. **Footer Cleanup:** Remove any test-status line. Keep only a single clean credit line: `Built by Kayo Services` hyperlinked to `https://kayoservices.com`.
+9. **Generate Access Codes & `.env.example`:** Generate unique, random 6+ character `Name:code` pairs (e.g., `Owner:word-word-1234`) for every name listed in `[TEAM_MEMBERS]`, and output them in a ready-to-paste `ACCESS_CODES` string in your final summary (do NOT hardcode `ACCESS_CODES` or any API keys inside `index.html`).
+
+### STEP 3: Automated QA Verification & Summary
+Before finishing, run a verification check on `Clients/[Client_Slug]/index.html` and confirm:
+- Zero occurrences of `"ArrivalOS"` remain anywhere in the file (case-insensitive search).
+- Zero API keys or secrets exist anywhere in `index.html`.
+- Both anti-text prompt sentences (`"Clean photograph with no text of any kind"` and `"Any phone screen is switched off"`) remain intact across all 3 prompts.
+
+Output a clean summary containing:
+1. The exact `ACCESS_CODES` string formatted for Vercel Environment Variables (`Name:code,Name2:code2`).
+2. Individual login messages ready to send separately to each team member.
+3. Confirmation that `Clients/[Client_Slug]/` is ready for staging deployment.
+
+---
+
+### CLIENT INTAKE DATA (Paste Buyer Answers Here)
+* **Client Business Name (`[CLIENT_NAME]`):** [Paste business name]
+* **Owner First Name (`[OWNER_FIRST_NAME]`):** [Paste owner name]
+* **Emoji (`[CLIENT_EMOJI]`):** [Paste 1 relevant emoji or "none"]
+* **Primary Brand Color (`[PRIMARY_HEX]`):** [Paste hex code, e.g., #C9A227]
+* **Secondary Brand Color (`[SECONDARY_HEX]`):** [Paste hex code, e.g., #0F6B5B]
+* **Business Scenes & Product Context (`[CLIENT_INDUSTRY_SCENES]`):** [Paste 3–5 real-world customer/product scenes from intake form]
+* **Team Members Needing Access (`[TEAM_MEMBERS]`):** [Paste up to 5 names]
